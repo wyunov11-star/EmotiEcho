@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap');
+
+/* ========================================
+   GLOBAL VARIABLES
+======================================== */
+
+:root {
+    --primary: #8064B5;
+    --primary-dark: #62478F;
+    --primary-light: #EEE8F8;
+    --background: #F7F5FB;
+    --surface: #FFFFFF;
+    --text-primary: #352B45;
+    --text-secondary: #8C8498;
+    --border: #EEEAF3;
+    --shadow: 0 6px 24px rgba(75, 52, 110, 0.06);
+
+    --sentiment-positive: #54876B;
+    --sentiment-positive-bg: #EAF4ED;
+    --sentiment-negative: #BD707D;
+    --sentiment-negative-bg: #FBEFF1;
+    --sentiment-neutral: #8064AC;
+    --sentiment-neutral-bg: #F0EBF8;
+}
+
+/* ========================================
+   GLOBAL RESET
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--background);
+    color: var(--text-primary);
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   APP CONTAINER
+======================================== */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    padding: 32px 20px;
+    background: #302541;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px;
+    margin-bottom: 55px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #BCA5E8, #8064B5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.brand h1 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.brand p {
+    margin-top: 3px;
+    color: #B9ADC9;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.nav-label {
+    margin: 0 12px 13px;
+    color: #9587A8;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    border-radius: 11px;
+    color: #C8BED5;
+    font-size: 13px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.nav-item span:first-child {
+    width: 20px;
+    text-align: center;
+    font-size: 19px;
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+}
+
+.nav-item.active {
+    background: #8064B5;
+    color: #FFFFFF;
+}
+
+.nav-label:not(:first-child) {
+    margin-top: 35px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 20px 8px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-footer p {
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.sidebar-footer span {
+    color: #A99DB8;
+    font-size: 10px;
+}
+
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px 48px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.page-subtitle,
+.section-label {
+    margin-bottom: 7px;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.topbar h2 {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.topbar-date {
+    padding: 10px 17px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: var(--text-secondary);
+    font-size: 12px;
+    box-shadow: var(--shadow);
+}
+
+.page-content[hidden] {
+    display: none !important;
+}
+
+.page-intro {
+    margin-bottom: 30px;
+}
+
+.page-intro h3 {
+    margin: 8px 0;
+    color: #40345F;
+    font-size: 24px;
+}
+
+.page-intro > p:last-child {
+    color: #888099;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* ========================================
+   MAIN FOOTER
+======================================== */
+
+.main-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    color: #AAA2B4;
+    font-size: 10px;
+}

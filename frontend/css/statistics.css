@@ -1,0 +1,788 @@
+/* ========================================
+   STATISTICS - COMMON
+======================================== */
+
+.statistics-section {
+    margin-bottom: 30px;
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.statistics-card {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.statistics-card h3 {
+    margin-bottom: 18px;
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* ========================================
+   DAILY STATISTICS
+======================================== */
+
+#daily-statistics-content,
+#statistics-content {
+    width: 100%;
+}
+
+.daily-statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.daily-statistics-card {
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+/* ========================================
+   LONG-TERM STATISTICS
+======================================== */
+
+#statistics-content .statistics-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+#statistics-content .statistics-controls select,
+#statistics-content .statistics-controls input {
+    min-height: 42px;
+    padding: 9px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+#statistics-content .statistics-controls button {
+    min-height: 42px;
+    padding: 9px 18px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#statistics-content .statistics-controls button:hover {
+    background: var(--primary-dark);
+}
+
+#statistics-content .statistics-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#statistics-content .statistics-chart-card {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+#statistics-content .statistics-chart-card h3 {
+    margin-bottom: 18px;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+#statistics-content .statistics-chart-card canvas {
+    width: 100% !important;
+    max-height: 320px;
+}
+
+#statistics-content .statistics-empty {
+    padding: 30px 15px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ========================================
+   WEEKLY STATISTICS SUMMARY
+======================================== */
+
+.weekly-summary-section {
+    margin-top: 25px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.weekly-summary-section h3 {
+    margin-bottom: 18px;
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.weekly-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.weekly-summary-card {
+    padding: 18px;
+    border-radius: 12px;
+    background: var(--background);
+}
+
+.weekly-summary-card p {
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.weekly-summary-card strong {
+    color: var(--text-primary);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* ========================================
+   STATISTICS PERIOD LABEL
+======================================== */
+
+.statistics-period-label {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* ========================================
+   LONG-TERM STATISTICS
+======================================== */
+
+#statistics-content {
+    min-height: 120px;
+}
+
+#statistics-content > .form-section {
+    min-width: 0;
+    margin-bottom: 24px;
+}
+
+#statistics-content .form-section > .section-heading {
+    margin-bottom: 18px;
+}
+
+#statistics-content .form-section > .section-heading h3 {
+    color: #40345F;
+    font-size: 19px;
+}
+
+/* Period Controls */
+
+#statistics-content > .form-section:first-child {
+    padding: 24px;
+}
+
+#statistics-content > .form-section:first-child .section-heading {
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+#statistics-content > .form-section:first-child .form-hint {
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+#statistics-content .primary-button,
+#statistics-content .secondary-button {
+    min-height: 40px;
+    padding: 9px 17px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#statistics-content .primary-button {
+    border: 1px solid #8064AC;
+    background: #8064AC;
+    color: #FFFFFF;
+}
+
+#statistics-content .primary-button:hover {
+    border-color: #6D5298;
+    background: #6D5298;
+}
+
+#statistics-content .secondary-button {
+    border: 1px solid #E4DEED;
+    background: #FFFFFF;
+    color: #766B87;
+}
+
+#statistics-content .secondary-button:hover {
+    border-color: #CDBCE2;
+    background: #F7F4FB;
+    color: #62478F;
+}
+
+#statistics-content .primary-button:disabled,
+#statistics-content .secondary-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+#statistics-content #long-term-start-date,
+#statistics-content #long-term-end-date {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #E5E0ED;
+    border-radius: 10px;
+    outline: none;
+    background: #FCFBFE;
+    color: #594474;
+    font-family: inherit;
+    font-size: 13px;
+    color-scheme: light;
+}
+
+#statistics-content #long-term-start-date:focus,
+#statistics-content #long-term-end-date:focus {
+    border-color: #9B83C9;
+    box-shadow: 0 0 0 3px rgba(155, 131, 201, 0.12);
+}
+
+/* Long-Term Chart Cards */
+
+#statistics-content > .chart-card {
+    min-width: 0;
+    min-height: 0;
+    margin-bottom: 22px;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+#statistics-content > .chart-card .section-heading {
+    margin-bottom: 8px;
+}
+
+#statistics-content > .chart-card .section-heading h4 {
+    color: #51436D;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#statistics-content > .chart-card .form-hint {
+    margin-bottom: 18px;
+    font-size: 12px;
+}
+
+#statistics-content > .chart-card canvas {
+    display: block;
+    max-width: 100%;
+    max-height: none;
+}
+
+/* The chart canvas is placed inside a 300px inline-height wrapper. */
+
+#statistics-content > .chart-card > div[style*="height"] {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Long-Term Empty State */
+
+#statistics-content > .empty-record {
+    margin-bottom: 22px;
+    padding: 35px 20px;
+    border: 1px dashed #E4DEED;
+    border-radius: 12px;
+    background: #FCFAFE;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* Long-Term Calendar */
+
+#statistics-content > .chart-card > div[style*="grid-template-columns: repeat(7"] {
+    width: 100%;
+    min-width: 0;
+    margin-top: 16px;
+}
+
+#statistics-content > .chart-card > div[style*="grid-template-columns: repeat(7"] > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Calendar weekday labels */
+
+#statistics-content > .chart-card > div[style*="grid-template-columns: repeat(7"] > div:nth-child(-n+7) {
+    padding: 8px 3px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Calendar day cells */
+
+#statistics-content > .chart-card > div[style*="grid-template-columns: repeat(7"] > div:nth-child(n+8) {
+    min-height: 65px;
+    padding: 8px 4px;
+    border-radius: 9px;
+    font-size: 12px;
+    text-align: center;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+#statistics-content > .chart-card > div[style*="grid-template-columns: repeat(7"] > div:nth-child(n+8):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 10px rgba(75, 52, 110, 0.08);
+}
+
+/* Weekly Summary */
+
+#statistics-content > .form-section:last-child .section-heading {
+    margin-bottom: 18px;
+}
+
+#statistics-content > .form-section:last-child > div[style*="grid-template-columns"] {
+    min-width: 0;
+}
+
+#statistics-content > .form-section:last-child .event-card {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #EEE9F4;
+    border-radius: 13px;
+    background: #FDFCFF;
+}
+
+#statistics-content > .form-section:last-child .event-card h4 {
+    margin-bottom: 12px;
+    color: #51436D;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#statistics-content > .form-section:last-child .review-card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 0;
+}
+
+#statistics-content > .form-section:last-child .review-card-details p {
+    margin: 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #F7F4FB;
+    color: #77698D;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Long-Term Period Label */
+
+.statistics-period-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ========================================
+   WEEKLY STATISTICS SUMMARY
+======================================== */
+
+.weekly-summary-section {
+    font-family: inherit;
+}
+
+.weekly-summary-section h3,
+.weekly-summary-section h4,
+.weekly-summary-section p {
+    font-family: inherit;
+}
+
+.weekly-summary-section .weekly-summary-detail {
+    margin: 12px 0;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+.weekly-summary-section .event-card h4 {
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.weekly-summary-section .form-hint {
+    font-family: inherit;
+}
+
+
+
+/* ========================================
+   DAILY STATISTICS - CHART DETAILS
+======================================== */
+
+.daily-statistics-card {
+    min-width: 0;
+}
+
+.daily-statistics-card h3 {
+    margin-bottom: 10px;
+    color: #51436D;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.daily-statistics-card .form-hint {
+    margin-bottom: 18px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.daily-statistics-card canvas {
+    display: block;
+    max-width: 100%;
+}
+
+.daily-statistics-card .statistics-empty {
+    padding: 12px 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-align: center;
+}
+
+
+/* ========================================
+   DAILY 24-HOUR TIMELINE
+======================================== */
+
+.daily-timeline-card {
+    margin-top: 22px;
+}
+
+.daily-timeline-container {
+    width: 100%;
+    min-width: 0;
+    padding-top: 12px;
+}
+
+.daily-timeline-axis {
+    position: relative;
+    height: 34px;
+    margin-left: 100px;
+    border-bottom: 1px solid #E8E1F0;
+}
+
+.daily-timeline-axis::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: repeating-linear-gradient(
+        to right,
+        transparent,
+        transparent calc(25% - 1px),
+        #EAE4F1 calc(25% - 1px),
+        #EAE4F1 25%
+    );
+    content: "";
+}
+
+.daily-timeline-axis-label {
+    position: absolute;
+    bottom: 7px;
+    color: var(--text-secondary);
+    font-size: 10px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.daily-timeline-axis-label:first-child {
+    transform: none;
+}
+
+.daily-timeline-axis-label:last-child {
+    transform: translateX(-100%);
+}
+
+
+/* ========================================
+   TIMELINE TRACKS
+======================================== */
+
+.daily-timeline-section {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    align-items: stretch;
+    border-bottom: 1px solid #F0ECF4;
+}
+
+.daily-timeline-title {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 15px 10px 15px 0;
+    color: #655878;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.daily-timeline-track {
+    position: relative;
+    min-width: 0;
+    min-height: 95px;
+    background-image: repeating-linear-gradient(
+        to right,
+        transparent,
+        transparent calc(25% - 1px),
+        rgba(128, 100, 181, 0.08) calc(25% - 1px),
+        rgba(128, 100, 181, 0.08) 25%
+    );
+}
+
+
+/* ========================================
+   TIMELINE TWO-LINE INFORMATION
+======================================== */
+
+.daily-timeline-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.daily-timeline-info-primary {
+    color: #62478F;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.daily-timeline-info-secondary {
+    color: #8A7A9E;
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   TIMELINE EVENTS
+======================================== */
+
+.daily-timeline-event-marker {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    max-width: 100%;
+    transform: translateX(-3px);
+}
+
+.daily-timeline-event-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    margin-top: 4px;
+    border: 2px solid #FFFFFF;
+    border-radius: 50%;
+    background: #8064B5;
+    box-shadow: 0 0 0 2px rgba(128, 100, 181, 0.2);
+}
+
+.daily-timeline-event-label {
+    max-width: 150px;
+    overflow: hidden;
+    padding: 4px 7px;
+    border-radius: 6px;
+    background: #EEE8F8;
+    color: #62478F;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   TIMELINE SLEEP
+======================================== */
+
+.daily-timeline-sleep-bar {
+    position: absolute;
+    top: 25px;
+    height: 38px;
+    min-width: 3px;
+    overflow: visible;
+    border: 1px solid #8D80C0;
+    border-radius: 8px;
+    background: rgba(128, 100, 181, 0.22);
+}
+
+.daily-timeline-sleep-info {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: max-content;
+    max-width: 180px;
+    gap: 2px;
+    text-align: center;
+    transform: translate(-50%, -50%);
+}
+
+.daily-timeline-sleep-info .daily-timeline-info-primary,
+.daily-timeline-sleep-info .daily-timeline-info-secondary {
+    overflow: hidden;
+    max-width: 100%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   TIMELINE DREAMS
+======================================== */
+
+.daily-timeline-dream-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    padding: 15px 10px;
+}
+
+.daily-timeline-dream-chip {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 8px 12px;
+    border: 1px solid #E8DCEB;
+    border-radius: 9px;
+    background: #FBF5FA;
+    color: #946B91;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.daily-timeline-dream-chip .daily-timeline-info-primary {
+    color: #946B91;
+}
+
+.daily-timeline-dream-chip .daily-timeline-info-secondary {
+    color: #A78BA5;
+}
+
+
+/* ========================================
+   TIMELINE EMPTY STATE
+======================================== */
+
+.daily-timeline-empty {
+    padding: 18px 10px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.daily-timeline-note {
+    margin-top: 15px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   DAILY STATISTICS RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+    .daily-statistics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .daily-statistics-card {
+        padding: 17px;
+    }
+
+    .daily-timeline-axis {
+        margin-left: 75px;
+    }
+
+    .daily-timeline-section {
+        grid-template-columns: 75px minmax(0, 1fr);
+    }
+
+    .daily-timeline-title {
+        font-size: 11px;
+    }
+
+    .daily-timeline-event-label {
+        max-width: 105px;
+        font-size: 9px;
+    }
+
+    .daily-timeline-info-primary {
+        font-size: 9px;
+    }
+
+    .daily-timeline-info-secondary {
+        font-size: 8px;
+    }
+
+    .daily-timeline-sleep-info {
+        max-width: 130px;
+    }
+}

@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EmotiEcho - 個人晝夜情緒追蹤與分析系統">
+    <title>EmotiEcho | 情緒追蹤與分析</title>
+
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/records.css">
+    <link rel="stylesheet" href="css/emotion.css">
+    <link rel="stylesheet" href="css/statistics.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">E</div>
+                <div>
+                    <h1>EmotiEcho</h1>
+                    <p>Emotion Tracking</p>
+                </div>
+            </div>
+
+            <nav class="navigation">
+                <p class="nav-label">MENU</p>
+
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <span>⌂</span>
+                    <span>首頁儀表板</span>
+                </a>
+
+                <a href="#" class="nav-item" data-page="events">
+                    <span>✎</span>
+                    <span>日常事件</span>
+                </a>
+
+                <a href="#" class="nav-item" data-page="review">
+                    <span>♡</span>
+                    <span>日間回顧</span>
+                </a>
+
+                <a href="#" class="nav-item" data-page="dreams">
+                    <span>☁</span>
+                    <span>夢境紀錄</span>
+                </a>
+
+                <a href="#" class="nav-item" data-page="sleep">
+                    <span>☾</span>
+                    <span>睡眠紀錄</span>
+                </a>
+
+                <a href="#" class="nav-item" data-page="emotions">
+                    <span>✧</span>
+                    <span>情緒管理</span>
+                </a>
+
+                <p class="nav-label">ANALYSIS</p>
+
+                <a href="#" class="nav-item" data-page="daily-statistics">
+                    <span>◷</span>
+                    <span>每日統計</span>
+                </a>
+
+                <a href="#" class="nav-item" data-page="statistics">
+                    <span>▥</span>
+                    <span>長期統計</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>EmotiEcho</p>
+                <span>Understand your emotions.</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="page-subtitle">PERSONAL EMOTION JOURNAL</p>
+                    <h2 id="page-title">首頁儀表板</h2>
+                </div>
+
+                <div class="topbar-date" id="current-date">
+                    載入日期中...
+                </div>
+            </header>
+
+            <!-- Dashboard Page -->
+            <section class="page-content" id="dashboard-page">
+
+                <section class="welcome-section">
+                    <div>
+                        <p class="welcome-label">WELCOME TO EMOTIECHO</p>
+                        <h2>Every emotion leaves an echo.</h2>
+                        <p class="welcome-description">
+                            透過日常事件、夢境與睡眠紀錄，
+                            慢慢理解自己的情緒模式。
+                        </p>
+                    </div>
+
+                    <div class="welcome-decoration">
+                        <div class="decoration-circle circle-one"></div>
+                        <div class="decoration-circle circle-two"></div>
+                        <div class="decoration-circle circle-three"></div>
+                        <span>✧</span>
+                    </div>
+                </section>
+
+                <section class="overview-section">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-label">TODAY OVERVIEW</p>
+                            <h3>本日概況</h3>
+                        </div>
+                    </div>
+
+                    <div class="overview-grid">
+
+                        <article class="overview-card">
+                            <div class="card-icon emotion-icon">♡</div>
+                            <p>本日主要情緒</p>
+                            <h3 id="main-emotion">尚無資料</h3>
+                            <span id="main-emotion-description">等待情緒紀錄</span>
+                        </article>
+
+                        <article class="overview-card">
+                            <div class="card-icon event-icon">✎</div>
+                            <p>日常事件</p>
+                            <h3 id="event-count">0</h3>
+                            <span>筆事件紀錄</span>
+                        </article>
+
+                        <article class="overview-card">
+                            <div class="card-icon sleep-icon">☾</div>
+                            <p>睡眠時數</p>
+                            <h3 id="sleep-duration">--</h3>
+                            <span>本日睡眠</span>
+                        </article>
+
+                        <article class="overview-card">
+                            <div class="card-icon dream-icon">☁</div>
+                            <p>夢境紀錄</p>
+                            <h3 id="dream-count">0</h3>
+                            <span>筆夢境紀錄</span>
+                        </article>
+
+                    </div>
+                </section>
+
+                <section class="chart-section">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-label">EMOTION TREND</p>
+                            <h3>近期情緒變化</h3>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <canvas id="emotion-chart"></canvas>
+                        <p class="empty-message" id="chart-empty">
+                            完成情緒紀錄後，這裡將呈現你的情緒變化。
+                        </p>
+                    </div>
+                </section>
+
+            </section>
+
+            <!-- Daily Events Page -->
+            <section class="page-content" id="events-page" hidden>
+
+                <section class="page-intro">
+                    <p class="section-label">DAILY EVENT JOURNAL</p>
+                    <h3>記錄生活中的每個片刻</h3>
+                    <p>
+                        透過日常事件與情緒紀錄，
+                        慢慢了解生活經驗如何影響自己的感受。
+                    </p>
+                </section>
+
+                <section class="form-section">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-label">NEW EVENT</p>
+                            <h3>新增日常事件</h3>
+                        </div>
+                    </div>
+
+                    <form id="event-form">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="event-date">事件日期</label>
+                                <input
+                                    type="date"
+                                    id="event-date"
+                                    name="event-date"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="event-time">事件時間</label>
+
+                                <div class="time-input-wrapper">
+                                    <input
+                                        type="text"
+                                        id="event-time"
+                                        name="event-time"
+                                        inputmode="numeric"
+                                        placeholder="HH:mm"
+                                        maxlength="5"
+                                        pattern="([01][0-9]|2[0-3]):[0-5][0-9]"
+                                        autocomplete="off"
+                                        required
+                                    >
+
+                                    <details class="custom-time-picker" id="event-time-picker">
+                                        <summary aria-label="開啟時間選擇器">
+                                            <svg class="time-picker-icon" viewBox="0 0 24 24" aria-label="Select time">
+                                                <circle cx="12" cy="12" r="9"></circle>
+                                                <path d="M12 7v5l3 2"></path>
+                                            </svg>
+                                        </summary>
+
+                                        <div class="time-picker-panel">
+                                            <div class="time-picker-selects">
+                                                <div class="form-group">
+                                                    <label for="event-time-hour">小時</label>
+                                                    <select id="event-time-hour">
+                                                        <option value="">時</option>
+                                                    </select>
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <label for="event-time-minute">分鐘</label>
+                                                    <select id="event-time-minute">
+                                                        <option value="">分</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <button type="button" class="btn-secondary time-picker-apply" id="event-time-apply">
+                                                確認時間
+                                            </button>
+                                        </div>
+                                    </details>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="event-title">事件標題</label>
+                            <input
+                                type="text"
+                                id="event-title"
+                                name="event-title"
+                                placeholder="例如：和朋友一起吃飯"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="event-description">事件描述</label>
+                            <textarea
+                                id="event-description"
+                                name="event-description"
+                                rows="4"
+                                placeholder="描述事件的經過、當時的情境或自己的想法..."
+                            ></textarea>
+                        </div>
+
+                        <div class="emotion-selection">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-label">EMOTION RECORD</p>
+                                    <h3>情緒紀錄</h3>
+                                </div>
+                            </div>
+
+                            <p class="form-hint">
+                                選擇這件事件帶給你的情緒。
+                                可以同時選擇多種情緒。
+                            </p>
+
+                            <div id="emotion-options" class="emotion-options">
+                                <p class="form-hint">情緒選項載入中...</p>
+                            </div>
+
+                            <div id="selected-emotions" class="selected-emotions">
+                                <p class="form-hint">尚未選擇情緒</p>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="reset" class="btn-secondary">清除內容</button>
+                            <button type="submit" class="btn-primary">儲存事件</button>
+                        </div>
+
+                        <p id="event-form-message" class="form-message"></p>
+
+                    </form>
+                </section>
+
+                <section class="event-records-section">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-label">EVENT HISTORY</p>
+                            <h3>事件紀錄</h3>
+                        </div>
+
+                        <span id="event-list-count" class="record-count">0 筆紀錄</span>
+                    </div>
+
+                    <div id="event-list" class="event-list">
+                        <div class="empty-record">尚無日常事件紀錄</div>
+                    </div>
+                </section>
+
+            </section>
+
+            <!-- Daytime Review Page -->
+            <section class="page-content" id="review-page" hidden>
+
+                <section class="page-intro">
+                    <p class="section-label">DAYTIME EMOTION REVIEW</p>
+                    <h3>回顧本日的情緒與感受</h3>
+                    <p>
+                        選擇最能代表本日的主要情緒，
+                        並記錄當天的感受與想法。
+                        系統會整合日常事件，自動計算本日整體情緒。
+                    </p>
+                </section>
+
+                <section class="form-section">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-label">DAILY REFLECTION</p>
+                            <h3>本日情緒回顧</h3>
+                        </div>
+                    </div>
+
+                    <form id="review-form">
+
+                        <div class="form-group">
+                            <label for="review-date">回顧日期</label>
+                            <input
+                                type="date"
+                                id="review-date"
+                                name="review-date"
+                                required
+                            >
+                        </div>
+
+                        <div class="emotion-selection review-emotion-selection">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-label">MAIN EMOTION</p>
+                                    <h3>本日主要情緒</h3>
+                                </div>
+                            </div>
+
+                            <p class="form-hint">
+                                選擇一種最能代表今天的主要情緒。
+                            </p>
+
+                            <div class="form-group">
+                                <label for="review-main-emotion-trigger">主要情緒</label>
+
+                                <div class="custom-emotion-select" id="review-main-emotion-dropdown">
+                                    <button
+                                        type="button"
+                                        id="review-main-emotion-trigger"
+                                        class="custom-emotion-select-trigger"
+                                        aria-haspopup="listbox"
+                                        aria-expanded="false"
+                                        aria-controls="review-main-emotion-options"
+                                    >
+                                        <span id="review-main-emotion-label">
+                                            請選擇本日主要情緒
+                                        </span>
+
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="m6 9 6 6 6-6"></path>
+                                        </svg>
+                                    </button>
+
+                                    <div
+                                        id="review-main-emotion-options"
+                                        class="custom-emotion-select-options"
+                                        role="listbox"
+                                        aria-label="本日主要情緒"
+                                        hidden
+                                    ></div>
+
+                                    <select
+                                        id="review-main-emotion"
+                                        name="main_emotion_id"
+                                        tabindex="-1"
+                                        aria-hidden="true"
+                                        hidden
+                                    >
+                                        <option value="">請選擇本日主要情緒</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="review-slider-section">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-label">EMOTION INTENSITY</p>
+                                    <h3>主要情緒強度</h3>
+                                </div>
+                            </div>
+
+                            <p class="form-hint">今天這種主要情緒有多強烈？</p>
+
+                            <div class="review-slider-card">
+                                <div class="review-slider-heading">
+                                    <label for="review-intensity">情緒強度</label>
+                                    <span id="review-intensity-value" class="intensity-value">5/10</span>
+                                </div>
+
+                                <input
+                                    type="range"
+                                    id="review-intensity"
+                                    name="intensity"
+                                    min="0"
+                                    max="10"
+                                    step="1"
+                                    value="5"
+                                >
+
+                                <div class="slider-scale">
+                                    <span>0 · 幾乎沒有</span>
+                                    <span>10 · 非常強烈</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group review-notes-group">
+                            <label for="review-notes">本日心得與補充</label>
+
+                            <textarea
+                                id="review-notes"
+                                name="notes"
+                                rows="5"
+                                maxlength="1000"
+                                placeholder="今天發生了哪些值得記住的事情？有沒有特別的想法或感受？"
+                            ></textarea>
+
+                            <p class="form-hint">
+                                可以記錄日常事件以外的感受、想法或整體心得。
+                            </p>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="reset" class="btn-secondary">清除內容</button>
+                            <button type="submit" class="btn-primary">儲存回顧</button>
+                        </div>
+
+                        <p id="review-form-message" class="form-message"></p>
+
+                    </form>
+                </section>
+
+                <section class="form-section review-analysis-section">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-label">COMPUTED EMOTION ANALYSIS</p>
+                            <h3>本日整體情緒分析</h3>
+                        </div>
+                    </div>
+
+                    <p class="form-hint">
+                        以下分數由系統根據本日的日常事件及主要情緒自動計算，
+                        不需要手動輸入。
+                    </p>
+
+                    <div class="review-slider-card">
+                        <div class="review-slider-heading">
+                            <label>本日整體情緒正負向分數</label>
+                            <span id="review-sentiment-result" class="intensity-value">--</span>
+                        </div>
+
+                        <div id="review-sentiment-description" class="form-hint">
+                            請選擇日期並載入情緒統計資料。
+                        </div>
+
+                        <div class="slider-scale sentiment-scale">
+                            <span>−1 · 偏向負面</span>
+                            <span>0 · 中性</span>
+                            <span>+1 · 偏向正面</span>
+                        </div>
+                    </div>
+
+                    <div class="section-heading review-summary-heading">
+                        <div>
+                            <p class="section-label">EVENT EMOTION SUMMARY</p>
+                            <h3>日常事件情緒摘要</h3>
+                        </div>
+                    </div>
+
+                    <div id="review-emotion-summary" class="event-list">
+                        <div class="empty-record">
+                            選擇日期後，這裡將顯示本日的情緒紀錄摘要。
+                        </div>
+                    </div>
+                </section>
+
+                <section class="event-records-section">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-label">REVIEW HISTORY</p>
+                            <h3>日間回顧紀錄</h3>
+                        </div>
+
+                        <span id="review-list-count" class="record-count">0 筆紀錄</span>
+                    </div>
+
+                    <div id="review-list" class="event-list">
+                        <div class="empty-record">尚無日間回顧紀錄</div>
+                    </div>
+                </section>
+
+            </section>
+
+            <!-- Dreams Page -->
+            <section class="page-content" id="dreams-page" hidden>
+
+                <section class="page-intro">
+                    <p class="section-label">DREAM JOURNAL</p>
+                    <h3>記錄夢境中的片段與情緒</h3>
+                    <p>
+                        記錄夢境內容，將夢境分成不同片段，
+                        並為每個片段記錄相關情緒與強度。
+                    </p>
+                </section>
+
+                <section class="form-section">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-label">NEW DREAM</p>
+                            <h3>新增夢境紀錄</h3>
+                        </div>
+                    </div>
+
+                    <form id="dream-form">
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="dream-date">夢境日期</label>
+                                <input type="date" id="dream-date" name="dream-date" required>
+                            </div>
+
+                            <!-- Custom Sleep Record Dropdown -->
+                            <div class="form-group">
+                                <label for="dream-sleep-record-trigger">關聯睡眠紀錄</label>
+
+                                <div class="custom-emotion-select" id="dream-sleep-record-dropdown">
+                                    <button
+                                        type="button"
+                                        id="dream-sleep-record-trigger"
+                                        class="custom-emotion-select-trigger"
+                                        aria-haspopup="listbox"
+                                        aria-expanded="false"
+                                        aria-controls="dream-sleep-record-options"
+                                    >
+                                        <span id="dream-sleep-record-label">
+                                            請選擇對應的睡眠紀錄
+                                        </span>
+
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="m6 9 6 6 6-6"></path>
+                                        </svg>
+                                    </button>
+
+                                    <div
+                                        id="dream-sleep-record-options"
+                                        class="custom-emotion-select-options"
+                                        role="listbox"
+                                        aria-label="關聯睡眠紀錄"
+                                        hidden
+                                    ></div>
+
+                                    <select
+                                        id="dream-sleep-record"
+                                        name="sleep_record_id"
+                                        tabindex="-1"
+                                        aria-hidden="true"
+                                        hidden
+                                    >
+                                        <option value="">請選擇對應的睡眠紀錄</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dream-content">夢境完整內容</label>
+                            <textarea
+                                id="dream-content"
+                                name="content"
+                                rows="5"
+                                placeholder="描述夢境的整體經過、場景、人物或其他細節..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="dream-segments-section">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-label">DREAM SEGMENTS</p>
+                                    <h3>夢境片段與情緒</h3>
+                                </div>
+                            </div>
+
+                            <p class="form-hint">
+                                將夢境拆分成不同片段，分別記錄初步內容、
+                                確認後內容，以及每個片段的多種情緒。
+                            </p>
+
+                            <div id="dream-segments-container">
+                                <div class="empty-record" id="dream-segments-empty">
+                                    尚未新增夢境片段，請點擊下方按鈕新增。
+                                </div>
+                            </div>
+
+                            <button type="button" id="add-dream-segment" class="btn-secondary">
+                                ＋ 新增夢境片段
+                            </button>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="reset" class="btn-secondary">清除內容</button>
+                            <button type="submit" class="btn-primary">儲存夢境</button>
+                        </div>
+
+                        <p id="dream-form-message" class="form-message"></p>
+
+                    </form>
+                </section>
+
+                <section class="event-records-section">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-label">DREAM HISTORY</p>
+                            <h3>夢境紀錄</h3>
+                        </div>
+
+                        <span id="dream-list-count" class="record-count">0 筆紀錄</span>
+                    </div>
+
+                    <div id="dream-list" class="event-list">
+                        <div class="empty-record">尚無夢境紀錄</div>
+                    </div>
+                </section>
+
+            </section>
+
+            <!-- Sleep Page -->
+            <section class="page-content" id="sleep-page" hidden>
+
+                <section class="page-intro">
+                    <p class="section-label">SLEEP JOURNAL</p>
+                    <h3>記錄每一段睡眠</h3>
+                    <p>
+                        記錄入睡與起床時間、睡眠品質及補充心得，
+                        並將睡眠紀錄與夢境資料連結。
+                    </p>
+                </section>
+
+                <section class="form-section">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-label">NEW SLEEP RECORD</p>
+                            <h3>新增睡眠紀錄</h3>
+                        </div>
+                    </div>
+
+                    <form id="sleep-form">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="sleep-start-date">入睡日期</label>
+                                <input type="date" id="sleep-start-date" required>
+
+                                <label for="sleep-start-time">入睡時間</label>
+
+                                <div class="time-input-wrapper">
+                                    <input
+                                        type="text"
+                                        id="sleep-start-time"
+                                        inputmode="numeric"
+                                        placeholder="HH:mm"
+                                        maxlength="5"
+                                        pattern="([01][0-9]|2[0-3]):[0-5][0-9]"
+                                        autocomplete="off"
+                                        required
+                                    >
+
+                                    <details class="custom-time-picker" id="sleep-start-picker">
+                                        <summary aria-label="開啟時間選擇器">
+                                            <svg class="time-picker-icon" viewBox="0 0 24 24" aria-label="Select time">
+                                                <circle cx="12" cy="12" r="9"></circle>
+                                                <path d="M12 7v5l3 2"></path>
+                                            </svg>
+                                        </summary>
+
+                                        <div class="time-picker-panel">
+                                            <div class="time-picker-selects">
+                                                <div class="form-group">
+                                                    <label for="sleep-start-hour">小時</label>
+                                                    <select id="sleep-start-hour">
+                                                        <option value="">時</option>
+                                                    </select>
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <label for="sleep-start-minute">分鐘</label>
+                                                    <select id="sleep-start-minute">
+                                                        <option value="">分</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <button type="button" class="btn-secondary time-picker-apply" id="sleep-start-apply">
+                                                確認時間
+                                            </button>
+                                        </div>
+                                    </details>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sleep-end-date">起床日期</label>
+                                <input type="date" id="sleep-end-date" required>
+
+                                <label for="sleep-end-time">起床時間</label>
+
+                                <div class="time-input-wrapper">
+                                    <input
+                                        type="text"
+                                        id="sleep-end-time"
+                                        inputmode="numeric"
+                                        placeholder="HH:mm"
+                                        maxlength="5"
+                                        pattern="([01][0-9]|2[0-3]):[0-5][0-9]"
+                                        autocomplete="off"
+                                        required
+                                    >
+
+                                    <details class="custom-time-picker" id="sleep-end-picker">
+                                        <summary aria-label="開啟時間選擇器">
+                                            <svg class="time-picker-icon" viewBox="0 0 24 24" aria-label="Select time">
+                                                <circle cx="12" cy="12" r="9"></circle>
+                                                <path d="M12 7v5l3 2"></path>
+                                            </svg>
+                                        </summary>
+
+                                        <div class="time-picker-panel">
+                                            <div class="time-picker-selects">
+                                                <div class="form-group">
+                                                    <label for="sleep-end-hour">小時</label>
+                                                    <select id="sleep-end-hour">
+                                                        <option value="">時</option>
+                                                    </select>
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <label for="sleep-end-minute">分鐘</label>
+                                                    <select id="sleep-end-minute">
+                                                        <option value="">分</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <button type="button" class="btn-secondary time-picker-apply" id="sleep-end-apply">
+                                                確認時間
+                                            </button>
+                                        </div>
+                                    </details>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <input type="hidden" id="sleep-start" name="sleep_start">
+                        <input type="hidden" id="sleep-end" name="sleep_end">
+
+                        <div class="review-slider-card sleep-quality-card">
+
+                            <div class="review-slider-heading">
+                                <label for="sleep-quality">睡眠品質</label>
+                                <span id="sleep-quality-value" class="intensity-value">5/10</span>
+                            </div>
+
+                            <input
+                                type="range"
+                                id="sleep-quality"
+                                name="sleep_quality"
+                                min="0"
+                                max="10"
+                                step="1"
+                                value="5"
+                            >
+
+                            <div class="slider-scale">
+                                <span>0 · 非常差</span>
+                                <span>10 · 非常好</span>
+                            </div>
+
+                            <label class="optional-rating-option" for="sleep-quality-unrated">
+                                <input
+                                    type="checkbox"
+                                    id="sleep-quality-unrated"
+                                    name="sleep-quality-unrated"
+                                >
+                                不評分，略過睡眠品質紀錄
+                            </label>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sleep-notes">睡眠心得與補充</label>
+                            <textarea
+                                id="sleep-notes"
+                                name="notes"
+                                rows="4"
+                                placeholder="例如：睡眠中斷、容易醒來、起床後的精神狀態..."
+                            ></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="reset" class="btn-secondary">清除內容</button>
+                            <button type="submit" class="btn-primary">儲存睡眠紀錄</button>
+                        </div>
+
+                        <p id="sleep-form-message" class="form-message"></p>
+
+                    </form>
+                </section>
+
+                <section class="event-records-section">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-label">SLEEP HISTORY</p>
+                            <h3>睡眠紀錄</h3>
+                        </div>
+
+                        <span id="sleep-list-count" class="record-count">0 筆紀錄</span>
+                    </div>
+
+                    <div id="sleep-list" class="event-list">
+                        <div class="empty-record">尚無睡眠紀錄</div>
+                    </div>
+                </section>
+
+            </section>
+
+            <!-- Emotion Management Page -->
+            <section class="page-content" id="emotions-page" hidden>
+
+                <section class="page-intro">
+                    <p class="section-label">EMOTION MANAGEMENT</p>
+                    <h3>建立屬於自己的情緒分類</h3>
+                    <p>
+                        管理系統中的情緒選項，設定每種情緒的正負向分數，
+                        讓日常事件、日間回顧與夢境紀錄能使用一致的情緒分類。
+                    </p>
+                </section>
+
+                <!-- Emotion Form -->
+                <section class="form-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-label">CREATE EMOTION</p>
+                            <h3 id="emotion-form-title">新增情緒</h3>
+                        </div>
+                    </div>
+
+                    <form id="emotion-form">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="emotion-name">情緒名稱</label>
+                                <input
+                                    type="text"
+                                    id="emotion-name"
+                                    name="name"
+                                    maxlength="50"
+                                    placeholder="例如：平靜、期待、焦慮"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="emotion-sentiment-score">
+                                    情緒正負向分數
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="emotion-sentiment-score"
+                                    name="sentiment_score"
+                                    min="-1"
+                                    max="1"
+                                    step="0.1"
+                                    value="0"
+                                    required
+                                >
+
+                                <p class="form-hint">
+                                    -1 代表偏向負面，0 代表中性，+1 代表偏向正面。
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="reset" class="btn-secondary" id="emotion-form-reset">
+                                清除內容
+                            </button>
+
+                            <button type="submit" class="btn-primary" id="emotion-form-submit">
+                                新增情緒
+                            </button>
+                        </div>
+
+                        <p id="emotion-form-message" class="form-message"></p>
+
+                    </form>
+
+                </section>
+
+                <!-- Emotion List -->
+                <section class="event-records-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-label">EMOTION LIBRARY</p>
+                            <h3>情緒列表</h3>
+                        </div>
+
+                        <span id="emotion-list-count" class="record-count">
+                            0 種情緒
+                        </span>
+                    </div>
+
+                    <div class="emotion-list-toolbar">
+                        <label for="emotion-status-filter">顯示類型</label>
+
+                        <select id="emotion-status-filter">
+                            <option value="active">啟用中的情緒</option>
+                            <option value="inactive">已停用的情緒</option>
+                            <option value="all">全部情緒</option>
+                        </select>
+                    </div>
+
+                    <div id="emotion-list" class="event-list">
+                        <div class="empty-record">
+                            情緒資料載入中...
+                        </div>
+                    </div>
+
+                </section>
+
+            </section>
+
+            <!-- Daily Statistics Page -->
+            <section class="page-content" id="daily-statistics-page" hidden>
+
+                <section class="page-intro">
+                    <p class="section-label">DAILY STATISTICS</p>
+                    <h3>探索每日情緒與生活經驗</h3>
+                    <p>
+                        透過日常事件、夢境與睡眠資料，
+                        觀察一天之中的情緒變化及生活軌跡。
+                    </p>
+                </section>
+
+                <section class="form-section">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-label">STATISTICS</p>
+                            <h3>每日統計</h3>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="daily-statistics-date">選擇分析日期</label>
+                        <input type="date" id="daily-statistics-date">
+                    </div>
+
+                    <div id="daily-statistics-content">
+                        <div class="empty-record">
+                            請選擇日期以載入每日統計資料。
+                        </div>
+                    </div>
+                </section>
+
+            </section>
+
+            <!-- Long-term Statistics Page -->
+            <section class="page-content" id="statistics-page" hidden>
+
+                <section class="page-intro">
+                    <p class="section-label">LONG-TERM STATISTICS</p>
+                    <h3>觀察長期情緒與生活模式</h3>
+                    <p>
+                        透過日常事件、日間回顧、夢境與睡眠資料，
+                        逐步整理情緒變化及生活經驗之間的關係。
+                    </p>
+                </section>
+
+                <section class="form-section">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-label">STATISTICS</p>
+                            <h3>長期統計</h3>
+                        </div>
+                    </div>
+
+                    <div id="statistics-content">
+                        <div class="empty-record">
+                            長期統計頁面將在後續整合統計圖表與分析資料。
+                        </div>
+                    </div>
+                </section>
+
+            </section>
+
+            <footer class="main-footer">
+                <p>EmotiEcho © 2026</p>
+                <p>Your emotions deserve to be understood.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

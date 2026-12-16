@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pandas
+numpy
+python-multipart
+python-dotenv
+httpx
+requests

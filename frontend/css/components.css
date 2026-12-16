@@ -1,0 +1,497 @@
+/* ========================================
+   FORM SECTION
+======================================== */
+
+.form-section,
+.event-records-section {
+    margin-bottom: 30px;
+    padding: 28px;
+    border: 1px solid #EEEAF5;
+    border-radius: 18px;
+    background: #FFFFFF;
+    box-shadow: 0 4px 18px rgba(73, 54, 112, 0.04);
+}
+
+.form-section .section-heading,
+.event-records-section .section-heading {
+    margin-bottom: 22px;
+}
+
+.form-section .section-heading h3,
+.event-records-section .section-heading h3 {
+    margin-top: 5px;
+    color: #40345F;
+    font-size: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    color: #51466D;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #E5E0ED;
+    border-radius: 10px;
+    outline: none;
+    background: #FCFBFE;
+    color: #40345F;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #9B83C9;
+    box-shadow: 0 0 0 3px rgba(155, 131, 201, 0.12);
+}
+
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #B5AEC2;
+}
+
+.form-hint {
+    margin: 0 0 14px;
+    color: #928AA0;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   DATE INPUT
+======================================== */
+
+.form-group input[type="date"] {
+    min-height: 46px;
+    padding: 11px 14px;
+    border: 1px solid #E2D8EE;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #FFFFFF, #FCFAFF);
+    color: #4B3B63;
+    color-scheme: light;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    accent-color: var(--primary);
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.form-group input[type="date"]:hover {
+    border-color: #B99BD8;
+    background: #FBF9FE;
+}
+
+.form-group input[type="date"]:focus {
+    border-color: #9B72C5;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(155, 114, 197, 0.15);
+}
+
+.form-group input[type="date"]::-webkit-calendar-picker-indicator {
+    width: 20px;
+    height: 20px;
+    padding: 3px;
+    border-radius: 6px;
+    cursor: pointer;
+    opacity: 0.75;
+    filter: invert(43%) sepia(15%) saturate(1160%) hue-rotate(222deg) brightness(91%);
+}
+
+.form-group input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    background: var(--primary-light);
+    opacity: 1;
+}
+
+.form-group input[type="date"]::-webkit-datetime-edit {
+    padding: 0;
+    color: #594474;
+}
+
+.form-group input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+}
+
+.form-group input[type="date"]::-webkit-datetime-edit-year-field,
+.form-group input[type="date"]::-webkit-datetime-edit-month-field,
+.form-group input[type="date"]::-webkit-datetime-edit-day-field {
+    border-radius: 4px;
+    color: #594474;
+}
+
+.form-group input[type="date"]::-webkit-datetime-edit-year-field:focus,
+.form-group input[type="date"]::-webkit-datetime-edit-month-field:focus,
+.form-group input[type="date"]::-webkit-datetime-edit-day-field:focus {
+    background: #E9DFF6;
+    color: #4B356F;
+}
+
+
+/* ========================================
+   EMOTION SELECTION
+======================================== */
+
+.emotion-selection {
+    margin-top: 10px;
+    padding: 22px;
+    border-radius: 14px;
+    background: #FAF8FD;
+}
+
+.emotion-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.emotion-option {
+    padding: 9px 16px;
+    border: 1px solid #E5DFF0;
+    border-radius: 30px;
+    background: #FFFFFF;
+    color: #66577F;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.emotion-option:hover {
+    border-color: #A48BCF;
+    background: #F2EDF9;
+}
+
+.emotion-option.selected {
+    border-color: #8F72BD;
+    background: #EEE7F8;
+    color: #654B91;
+    font-weight: 600;
+}
+
+.selected-emotions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.selected-emotion-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #EEE8F5;
+    border-radius: 12px;
+    background: #FFFFFF;
+}
+
+.selected-emotion-name {
+    color: #594674;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.selected-emotion-item label {
+    color: #81768F;
+    font-size: 13px;
+}
+
+.selected-emotion-item input[type="range"] {
+    width: 130px;
+    accent-color: #9275BD;
+}
+
+.intensity-value {
+    min-width: 35px;
+    color: #8064AC;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+}
+
+
+/* ========================================
+   FORM BUTTONS
+======================================== */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 11px 24px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    border: 1px solid #8064AC;
+    background: #8064AC;
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background: #6D5298;
+}
+
+.btn-secondary {
+    border: 1px solid #E4DEED;
+    background: #FFFFFF;
+    color: #766B87;
+}
+
+.btn-secondary:hover {
+    background: #F7F4FB;
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.form-message {
+    min-height: 20px;
+    margin-top: 14px;
+    font-size: 13px;
+    text-align: right;
+}
+
+.form-message.success {
+    color: #54876B;
+}
+
+.form-message.error {
+    color: #C46B78;
+}
+
+
+/* ========================================
+   CUSTOM 24-HOUR TIME PICKER
+======================================== */
+
+.time-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.time-input-wrapper > input {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 54px 12px 14px;
+    border: 1px solid #E2D8EE;
+    border-radius: 12px;
+    outline: none;
+    background: linear-gradient(135deg, #FFFFFF, #FCFAFF);
+    color: #4B3B63;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.5px;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.time-input-wrapper > input:hover {
+    border-color: #B99BD8;
+}
+
+.time-input-wrapper > input:focus {
+    border-color: #9B72C5;
+    box-shadow: 0 0 0 3px rgba(155, 114, 197, 0.15);
+}
+
+.time-input-wrapper > input::placeholder {
+    color: #B5AEC2;
+}
+
+.custom-time-picker {
+    position: absolute;
+    top: 50%;
+    right: 7px;
+    z-index: 20;
+    width: 36px;
+    margin: 0;
+    transform: translateY(-50%);
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+}
+
+.custom-time-picker summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--primary);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: background 0.2s;
+}
+
+.custom-time-picker summary::-webkit-details-marker,
+.custom-time-picker summary::marker {
+    display: none;
+    content: "";
+}
+
+.custom-time-picker summary::after {
+    display: none;
+    content: none;
+}
+
+.custom-time-picker summary:hover,
+.custom-time-picker[open] summary {
+    background: var(--primary-light);
+}
+
+.custom-time-picker summary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(128, 100, 181, 0.18);
+}
+
+.time-picker-icon {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.custom-time-picker .time-picker-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    width: 260px;
+    padding: 16px;
+    border: 1px solid #E2D8F0;
+    border-radius: 12px;
+    background: #FFFFFF;
+    box-shadow: 0 6px 20px rgba(75, 52, 110, 0.14);
+}
+
+.custom-time-picker .time-picker-selects {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+.custom-time-picker .time-picker-selects .form-group {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 0;
+    gap: 7px;
+}
+
+.custom-time-picker label {
+    color: #76658F;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.custom-time-picker select {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid #D8C9EB;
+    border-radius: 10px;
+    outline: none;
+    background: #FFFFFF;
+    color: #594474;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.custom-time-picker select:hover {
+    border-color: #A991CE;
+    background: #FBF9FE;
+}
+
+.custom-time-picker select:focus {
+    border-color: #8B6BC5;
+    box-shadow: 0 0 0 3px rgba(139, 107, 197, 0.14);
+}
+
+.custom-time-picker select option {
+    padding: 8px;
+    background: #F7F2FC;
+    color: #4B356F;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 14px;
+}
+
+.custom-time-picker .time-picker-apply {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 20px;
+    border: 1px solid #8064B5;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #967CC3, #8064B5);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(128, 100, 181, 0.16);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.custom-time-picker .time-picker-apply:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(135deg, #8569B6, #6D5298);
+    box-shadow: 0 5px 12px rgba(128, 100, 181, 0.22);
+}
+
+.custom-time-picker .time-picker-apply:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(128, 100, 181, 0.16);
+}

@@ -1,0 +1,43 @@
+
+# Python virtual environments
+.EchoEnv/
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local databases
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Backups and exported personal data
+backups/
+exports/
+*.bak
+
+# Node.js dependencies
+node_modules/
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Test and temporary files
+.pytest_cache/
+.coverage
+htmlcov/

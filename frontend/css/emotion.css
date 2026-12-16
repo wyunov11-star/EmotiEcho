@@ -1,0 +1,303 @@
+/* ========================================
+   EMOTION MANAGEMENT
+======================================== */
+
+.emotion-management-section {
+    margin-bottom: 30px;
+}
+
+.emotion-management-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.emotion-management-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.emotion-management-filter label {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.emotion-management-filter select,
+#emotion-status-filter {
+    min-height: 42px;
+    padding: 9px 35px 9px 13px;
+    border: 1px solid #E5E0ED;
+    border-radius: 10px;
+    outline: none;
+    background: #FFFFFF;
+    color: #594474;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.emotion-management-filter select:focus,
+#emotion-status-filter:focus {
+    border-color: #9B83C9;
+    box-shadow: 0 0 0 3px rgba(155, 131, 201, 0.12);
+}
+
+.emotion-management-form {
+    margin-bottom: 25px;
+}
+
+.emotion-form-score {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.emotion-form-score input[type="range"] {
+    flex: 1;
+    accent-color: var(--primary);
+}
+
+.emotion-form-score .intensity-value {
+    min-width: 55px;
+}
+
+.emotion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.emotion-management-card,
+.emotion-item-card,
+.emotion-management-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.emotion-management-card:hover,
+.emotion-item-card:hover,
+.emotion-management-item:hover {
+    border-color: #DED3ED;
+    box-shadow: 0 4px 14px rgba(73, 54, 112, 0.06);
+}
+
+.emotion-management-info,
+.emotion-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.emotion-management-info h4,
+.emotion-item-info h4 {
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.emotion-management-info p,
+.emotion-item-info p {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.emotion-management-actions,
+.emotion-item-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.emotion-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.emotion-status.active {
+    background: #EAF4ED;
+    color: #54876B;
+}
+
+.emotion-status.inactive {
+    background: #F0EDF3;
+    color: #958DA0;
+}
+
+.emotion-sentiment {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.emotion-sentiment.positive {
+    color: var(--sentiment-positive);
+}
+
+.emotion-sentiment.negative {
+    color: var(--sentiment-negative);
+}
+
+.emotion-sentiment.neutral {
+    color: var(--sentiment-neutral);
+}
+
+.emotion-action-button {
+    padding: 8px 14px;
+    border: 1px solid #E3D8F2;
+    border-radius: 9px;
+    background: #F1EBF9;
+    color: #75599E;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.emotion-action-button:hover {
+    border-color: #CBB8E5;
+    background: #E8DEF5;
+}
+
+.emotion-action-button.danger {
+    border-color: #F2DCE0;
+    background: #FBF0F1;
+    color: #BD707D;
+}
+
+.emotion-action-button.danger:hover {
+    border-color: #E9C2C9;
+    background: #F7E4E7;
+}
+
+.emotion-action-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.emotion-form-message {
+    min-height: 20px;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.emotion-form-message.success {
+    color: var(--sentiment-positive);
+}
+
+.emotion-form-message.error {
+    color: var(--sentiment-negative);
+}
+
+/* Emotion Management - Restored Styles */
+
+.emotion-item-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.emotion-item-name {
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.emotion-item-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.emotion-item-status.active {
+    background: #EAF4ED;
+    color: #54876B;
+}
+
+.emotion-item-status.inactive {
+    background: #F0EDF3;
+    color: #958DA0;
+}
+
+.emotion-item-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 8px;
+}
+
+.emotion-item-details span {
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #F7F4FB;
+    color: #77698D;
+    font-size: 12px;
+}
+
+.emotion-management-actions .btn-secondary,
+.emotion-management-actions .btn-danger {
+    min-width: 65px;
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.emotion-management-actions .btn-secondary {
+    border: 1px solid #E3D8F2;
+    background: #F1EBF9;
+    color: #75599E;
+}
+
+.emotion-management-actions .btn-secondary:hover {
+    border-color: #CBB8E5;
+    background: #E8DEF5;
+}
+
+.emotion-management-actions .btn-danger {
+    border: 1px solid #F2DCE0;
+    background: #FBF0F1;
+    color: #BD707D;
+}
+
+.emotion-management-actions .btn-danger:hover {
+    border-color: #E9C2C9;
+    background: #F7E4E7;
+}
+
+.emotion-management-actions button:active {
+    transform: translateY(1px);
+}
+
+.emotion-management-actions button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}

@@ -1,0 +1,996 @@
+/* ========================================
+   RECORD LIST
+======================================== */
+
+.record-count {
+    color: #928AA0;
+    font-size: 13px;
+}
+
+.event-list,
+.review-list,
+.dream-list,
+.sleep-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.empty-record {
+    padding: 35px 15px;
+    border: 1px dashed #E4DEED;
+    border-radius: 12px;
+    color: #A49CAF;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ========================================
+   EVENT RECORDS
+======================================== */
+
+.event-card {
+    padding: 20px;
+    border: 1px solid #EEE9F4;
+    border-radius: 14px;
+    background: #FDFCFF;
+    transition: box-shadow 0.2s;
+}
+
+.event-card:hover {
+    box-shadow: 0 4px 14px rgba(73, 54, 112, 0.07);
+}
+
+.event-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.event-card h4 {
+    margin: 0;
+    color: #51436D;
+    font-size: 16px;
+}
+
+.event-card-time {
+    color: #A098AE;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.event-card-description {
+    margin: 0 0 14px;
+    color: #827A90;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+.event-card-emotions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.event-emotion-tag {
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #F0EBF8;
+    color: #755B9B;
+    font-size: 12px;
+}
+
+/* Event Sentiment */
+
+.event-sentiment {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-top: 16px;
+    padding: 12px 15px;
+    border: 1px solid #EEE8F5;
+    border-radius: 11px;
+    background: #FAF8FD;
+}
+
+.event-sentiment-score {
+    color: #51436D;
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.event-sentiment-description {
+    color: #827A90;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.event-sentiment.positive {
+    border-color: #DCECE0;
+    background: var(--sentiment-positive-bg);
+}
+
+.event-sentiment.positive .event-sentiment-score {
+    color: var(--sentiment-positive);
+}
+
+.event-sentiment.positive .event-sentiment-description {
+    color: #648A70;
+}
+
+.event-sentiment.negative {
+    border-color: #F0DDE1;
+    background: var(--sentiment-negative-bg);
+}
+
+.event-sentiment.negative .event-sentiment-score {
+    color: var(--sentiment-negative);
+}
+
+.event-sentiment.negative .event-sentiment-description {
+    color: #A96B76;
+}
+
+.event-sentiment.neutral {
+    border-color: #E7DFF1;
+    background: var(--sentiment-neutral-bg);
+}
+
+.event-sentiment.neutral .event-sentiment-score {
+    color: var(--sentiment-neutral);
+}
+
+.event-sentiment.neutral .event-sentiment-description {
+    color: #817394;
+}
+
+.event-sentiment.unavailable {
+    border-color: #EAE6EF;
+    background: #F8F7FA;
+}
+
+.event-sentiment.unavailable .event-sentiment-score {
+    color: #958DA0;
+}
+
+.event-sentiment.unavailable .event-sentiment-description {
+    color: #A098AE;
+}
+
+/* Event Sentiment Display */
+
+.event-card-sentiment {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 15px 18px;
+    border: 1px solid #E8E0F2;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #FAF8FD, #F3EFF9);
+    transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.event-card-sentiment:hover {
+    border-color: #D9CBEA;
+    background: linear-gradient(120deg, #F7F2FC, #F0EAF8);
+    box-shadow: 0 3px 10px rgba(128, 100, 181, 0.06);
+}
+
+.event-sentiment-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.event-sentiment-label {
+    color: #655477;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.event-card-sentiment .event-sentiment-score {
+    color: #8064B5;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    font-variant-numeric: tabular-nums;
+}
+
+.event-sentiment-interpretation {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 58px;
+    padding: 5px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.event-sentiment-interpretation.positive {
+    background: #E5F2E8;
+    color: #54876B;
+}
+
+.event-sentiment-interpretation.slightly-positive {
+    background: #EDF5EE;
+    color: #648A70;
+}
+
+.event-sentiment-interpretation.neutral {
+    background: #EEE8F8;
+    color: #8064AC;
+}
+
+.event-sentiment-interpretation.slightly-negative {
+    background: #FAEFE5;
+    color: #A97952;
+}
+
+.event-sentiment-interpretation.negative {
+    background: #FBEAED;
+    color: #BD707D;
+}
+
+.event-sentiment-interpretation.unavailable {
+    background: #EFEDF2;
+    color: #958DA0;
+}
+
+/* ========================================
+   RECORD ACTION BUTTONS
+======================================== */
+
+.event-card-actions,
+.review-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #F0ECF5;
+}
+
+.event-edit-button,
+.event-delete-button {
+    min-width: 76px;
+    padding: 8px 16px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.event-edit-button {
+    border: 1px solid #E3D8F2;
+    background: #F1EBF9;
+    color: #75599E;
+}
+
+.event-edit-button:hover {
+    border-color: #CBB8E5;
+    background: #E8DEF5;
+    box-shadow: 0 3px 9px rgba(128, 100, 181, 0.12);
+}
+
+.event-delete-button {
+    border: 1px solid #F2DCE0;
+    background: #FBF0F1;
+    color: #BD707D;
+}
+
+.event-delete-button:hover {
+    border-color: #E9C2C9;
+    background: #F7E4E7;
+    box-shadow: 0 3px 9px rgba(189, 112, 125, 0.10);
+}
+
+.event-edit-button:active,
+.event-delete-button:active {
+    transform: translateY(1px);
+}
+
+.event-edit-button:disabled,
+.event-delete-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* ========================================
+   DAYTIME REVIEW
+======================================== */
+
+.review-slider-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.review-slider-card {
+    padding: 22px;
+    border: 1px solid #EEE8F5;
+    border-radius: 14px;
+    background: #FAF8FD;
+}
+
+.review-slider-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.review-slider-heading label {
+    color: #51466D;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.review-slider-heading span {
+    min-width: 48px;
+    color: #8064AC;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: right;
+}
+
+.review-slider-card input[type="range"] {
+    width: 100%;
+    accent-color: #9275BD;
+    cursor: pointer;
+}
+
+.slider-scale,
+.sentiment-scale {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 9px;
+    color: #928AA0;
+    font-size: 11px;
+}
+
+.sentiment-scale span:first-child {
+    color: #6B91C4;
+}
+
+.sentiment-scale span:last-child {
+    color: #C77D8B;
+}
+
+.review-notes-group {
+    margin-top: 22px;
+}
+
+.review-notes-group textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 13px 15px;
+    border: 1px solid #E5E0ED;
+    border-radius: 10px;
+    outline: none;
+    background: #FCFBFE;
+    color: #40345F;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.review-notes-group textarea:focus {
+    border-color: #9B83C9;
+    box-shadow: 0 0 0 3px rgba(155, 131, 201, 0.12);
+}
+
+.review-notes-group textarea::placeholder {
+    color: #B5AEC2;
+}
+
+.review-emotion-selection {
+    margin-top: 22px;
+    margin-bottom: 22px;
+}
+
+.review-emotion-selection label {
+    display: block;
+    margin-bottom: 9px;
+    color: #51466D;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.review-emotion-selection select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #E5E0ED;
+    border-radius: 10px;
+    outline: none;
+    background: #FCFBFE;
+    color: #40345F;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.review-emotion-selection select:focus {
+    border-color: #9B83C9;
+    box-shadow: 0 0 0 3px rgba(155, 131, 201, 0.12);
+}
+
+/* ========================================
+   REVIEW RECORDS
+======================================== */
+
+.review-card {
+    padding: 20px;
+    border: 1px solid #EEE9F4;
+    border-radius: 14px;
+    background: #FDFCFF;
+    transition: box-shadow 0.2s;
+}
+
+.review-card:hover {
+    box-shadow: 0 4px 14px rgba(73, 54, 112, 0.07);
+}
+
+.review-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.review-card-header h4 {
+    color: #51436D;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.review-main-emotion {
+    padding: 6px 13px;
+    border-radius: 20px;
+    background: #F0EBF8;
+    color: #755B9B;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.review-card-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.review-card-details span {
+    padding: 7px 12px;
+    border-radius: 9px;
+    background: #F7F4FB;
+    color: #77698D;
+    font-size: 12px;
+}
+
+.review-card-notes {
+    margin-top: 10px;
+    color: #827A90;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+/* ========================================
+   DREAM RECORDS
+======================================== */
+
+.dream-segments-section {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+}
+
+.dream-segments-section > .section-heading {
+    margin-bottom: 12px;
+}
+
+.dream-segment-card {
+    margin-bottom: 20px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--background);
+}
+
+.dream-segment-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.dream-segment-header h4 {
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.dream-segment-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dream-segment-card .form-group {
+    margin-bottom: 18px;
+}
+
+.dream-segment-card textarea {
+    width: 100%;
+    min-height: 90px;
+    resize: vertical;
+}
+
+.dream-segment-emotions {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.dream-segment-emotions h5 {
+    margin-bottom: 12px;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.dream-emotion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.dream-emotion-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+.dream-emotion-item label {
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.dream-emotion-item input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.dream-emotion-item input[type="range"] {
+    flex: 1;
+    min-width: 100px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.dream-emotion-item input[type="range"]:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.dream-emotion-item .intensity-value {
+    min-width: 38px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+}
+
+.dream-segment-empty {
+    padding: 12px 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* Dream Records Display */
+
+.dream-record-card {
+    margin-bottom: 16px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+}
+
+.dream-record-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.dream-record-date {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dream-record-content {
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.dream-record-segments {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.dream-record-segment {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.dream-record-segment:last-child {
+    border-bottom: none;
+}
+
+.dream-record-segment h5 {
+    margin-bottom: 8px;
+    color: var(--primary-dark);
+    font-size: 13px;
+}
+
+.dream-record-segment p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   SLEEP RECORDS
+======================================== */
+
+.sleep-quality-card {
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.sleep-quality-card input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.sleep-record-card {
+    margin-bottom: 16px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+}
+
+.sleep-record-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.sleep-record-date {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sleep-record-duration {
+    margin-top: 8px;
+    color: var(--text-primary);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.sleep-record-time {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.sleep-time-item {
+    padding: 14px;
+    border-radius: 10px;
+    background: var(--background);
+}
+
+.sleep-time-item span {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.sleep-time-item strong {
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.sleep-quality-display {
+    margin-top: 16px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.sleep-quality-display strong {
+    margin-left: 6px;
+    color: var(--primary);
+}
+
+.sleep-record-notes {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   SLEEP QUALITY - UNRATED OPTION
+======================================== */
+
+.sleep-quality-card .optional-rating-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    margin-top: 22px;
+    padding: 12px 16px;
+    border: 1px solid #E5DDF0;
+    border-radius: 10px;
+    background: #F8F5FC;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.sleep-quality-card .optional-rating-option:hover {
+    background: #F0EAF8;
+    border-color: var(--primary-light);
+}
+
+.sleep-quality-card .optional-rating-option input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.sleep-quality-card .optional-rating-option:has(input:checked) {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+}
+
+.sleep-quality-card .optional-rating-option input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   DREAM / SLEEP FORM CONTROLS
+======================================== */
+
+.dream-segments-section > button,
+#add-dream-segment {
+    margin-top: 14px;
+}
+
+.dream-segment-card .btn-secondary,
+.dream-record-card .btn-secondary,
+.sleep-record-card .btn-secondary {
+    font-size: 13px;
+}
+
+.dream-segment-card .btn-danger,
+.dream-record-card .btn-danger,
+.sleep-record-card .btn-danger {
+    font-size: 13px;
+}
+
+/* Associated Sleep Record */
+
+#dream-sleep-record {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 16px;
+    border: 1px solid #E2D8EE;
+    border-radius: 12px;
+    outline: none;
+    background: #FFFFFF;
+    color: #4B3B63;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#dream-sleep-record:hover {
+    border-color: #B99BD8;
+}
+
+#dream-sleep-record:focus {
+    border-color: #9B72C5;
+    box-shadow: 0 0 0 3px rgba(155, 114, 197, 0.15);
+}
+
+#dream-sleep-record option {
+    padding: 10px;
+    background: #FFFFFF;
+    color: #4B3B63;
+}
+
+#dream-sleep-record:disabled {
+    background: #F5F1F8;
+    color: #A99BB8;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   DAYTIME REVIEW - MAIN EMOTION SELECT
+======================================== */
+
+.custom-emotion-select {
+    position: relative;
+    width: 100%;
+}
+
+.custom-emotion-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid #DDD5E9;
+    border-radius: 10px;
+    background-color: var(--surface);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.custom-emotion-select-trigger:hover {
+    border-color: var(--primary);
+}
+
+.custom-emotion-select-trigger:focus-visible {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(128, 100, 181, 0.15);
+}
+
+.custom-emotion-select-trigger svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s ease;
+}
+
+.custom-emotion-select.open .custom-emotion-select-trigger {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(128, 100, 181, 0.12);
+}
+
+.custom-emotion-select.open .custom-emotion-select-trigger svg {
+    transform: rotate(180deg);
+}
+
+.custom-emotion-select-options {
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 0;
+    z-index: 100;
+    width: 100%;
+    max-height: 230px;
+    padding: 6px;
+    overflow-y: auto;
+    border: 1px solid #E2D8EE;
+    border-radius: 12px;
+    background-color: var(--surface);
+    box-shadow: 0 8px 24px rgba(53, 43, 69, 0.12);
+}
+
+.custom-emotion-select-options[hidden] {
+    display: none;
+}
+
+.custom-emotion-option {
+    display: block;
+    width: 100%;
+    padding: 11px 13px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        background-color 0.18s ease,
+        color 0.18s ease;
+}
+
+.custom-emotion-option:hover {
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+.custom-emotion-option.selected {
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 600;
+}
+
+.custom-emotion-option:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+}
+
+.custom-emotion-empty {
+    padding: 12px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-align: center;
+}

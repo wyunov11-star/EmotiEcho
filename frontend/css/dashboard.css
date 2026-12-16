@@ -1,0 +1,187 @@
+/* ========================================
+   WELCOME SECTION
+======================================== */
+
+.welcome-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 235px;
+    margin-bottom: 38px;
+    padding: 38px 45px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(115deg, #EAE1F7, #D8C9EF 65%, #C9B5E5);
+}
+
+.welcome-label {
+    margin-bottom: 13px;
+    color: #8064A5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+.welcome-section h2 {
+    margin-bottom: 12px;
+    color: #45345D;
+    font-size: 27px;
+    line-height: 1.55;
+}
+
+.welcome-description {
+    color: #78688D;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.welcome-decoration {
+    position: relative;
+    width: 220px;
+    height: 180px;
+    flex-shrink: 0;
+}
+
+.decoration-circle {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.circle-one {
+    top: 15px;
+    right: 30px;
+    width: 145px;
+    height: 145px;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.circle-two {
+    top: 40px;
+    right: 85px;
+    width: 95px;
+    height: 95px;
+    background: rgba(128, 100, 181, 0.23);
+}
+
+.circle-three {
+    top: 85px;
+    right: 5px;
+    width: 55px;
+    height: 55px;
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.welcome-decoration span {
+    position: absolute;
+    top: 45px;
+    right: 83px;
+    color: #FFFFFF;
+    font-size: 42px;
+}
+
+/* ========================================
+   OVERVIEW CARDS
+======================================== */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.section-heading h3 {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 38px;
+}
+
+.overview-card {
+    min-height: 165px;
+    padding: 22px 20px;
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 37px;
+    height: 37px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    font-size: 19px;
+}
+
+.emotion-icon {
+    background: #F1E9FC;
+    color: #916FC1;
+}
+
+.event-icon {
+    background: #FCEBF0;
+    color: #D985A0;
+}
+
+.sleep-icon {
+    background: #E8F0FC;
+    color: #7297CF;
+}
+
+.dream-icon {
+    background: #E9F5F0;
+    color: #72A991;
+}
+
+.overview-card p {
+    margin-bottom: 7px;
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.overview-card h3 {
+    margin-bottom: 5px;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.overview-card > span {
+    color: #AAA2B4;
+    font-size: 10px;
+}
+
+/* ========================================
+   COMMON CHART
+======================================== */
+
+.chart-card {
+    position: relative;
+    min-width: 0;
+    min-height: 280px;
+    padding: 25px;
+    border-radius: 17px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.chart-card canvas {
+    max-width: 100%;
+    max-height: 230px;
+}
+
+.empty-message {
+    padding: 10px;
+    color: #AAA2B4;
+    font-size: 11px;
+    text-align: center;
+}

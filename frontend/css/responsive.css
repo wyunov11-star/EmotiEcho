@@ -1,0 +1,336 @@
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1100px) {
+    .main-content {
+        padding: 30px;
+    }
+
+    .overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .statistics-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .navigation {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nav-label {
+        grid-column: 1 / -1;
+        margin-top: 10px;
+    }
+
+    .nav-label:not(:first-child) {
+        margin-top: 10px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        padding: 22px 18px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .topbar h2 {
+        font-size: 21px;
+    }
+
+    .topbar-date {
+        padding: 8px 11px;
+        font-size: 10px;
+    }
+
+    .welcome-section {
+        padding: 28px 24px;
+    }
+
+    .welcome-section h2 {
+        font-size: 22px;
+    }
+
+    .welcome-decoration {
+        display: none;
+    }
+
+    .overview-grid {
+        gap: 12px;
+    }
+
+    .overview-card {
+        padding: 17px 14px;
+    }
+
+    .main-footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .form-section,
+    .event-records-section {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .emotion-selection {
+        padding: 16px;
+    }
+
+    .selected-emotion-item {
+        align-items: flex-start;
+    }
+
+    .selected-emotion-item input[type="range"] {
+        width: 100%;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+    .event-card-header {
+        flex-direction: column;
+    }
+
+    .event-card-actions {
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    .event-edit-button,
+    .event-delete-button {
+        min-width: 70px;
+        padding: 9px 14px;
+    }
+
+    .review-slider-section {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .review-slider-card {
+        padding: 17px;
+    }
+
+    .review-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .review-card-details {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .review-card-actions {
+        gap: 8px;
+    }
+
+    .event-sentiment {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .event-card-sentiment {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .event-sentiment-header {
+        gap: 8px;
+    }
+
+    .event-card-sentiment .event-sentiment-score {
+        font-size: 19px;
+    }
+
+    .dream-segment-card,
+    .dream-record-card,
+    .sleep-record-card {
+        padding: 16px;
+    }
+
+    .dream-segment-header,
+    .dream-record-header,
+    .sleep-record-header {
+        align-items: flex-start;
+    }
+
+    .dream-emotion-item {
+        align-items: flex-start;
+    }
+
+    .dream-emotion-item input[type="range"] {
+        width: 100%;
+        flex-basis: 100%;
+    }
+
+    .sleep-record-time {
+        grid-template-columns: 1fr;
+    }
+
+    .custom-time-picker .time-picker-panel {
+        width: min(260px, calc(100vw - 60px));
+    }
+
+    .custom-time-picker .time-picker-selects {
+        gap: 9px;
+    }
+
+    .emotion-management-card,
+    .emotion-item-card,
+    .emotion-management-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .emotion-management-actions,
+    .emotion-item-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .emotion-management-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .statistics-summary-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .statistics-summary-card {
+        padding: 15px;
+    }
+
+    .statistics-summary-card strong {
+        font-size: 19px;
+    }
+
+    .statistics-grid,
+    .daily-statistics-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .statistics-card,
+    .daily-statistics-card {
+        padding: 17px;
+    }
+
+    .statistics-card.full-width,
+    .daily-statistics-card.full-width {
+        grid-column: auto;
+    }
+
+    .statistics-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .statistics-filter {
+        width: 100%;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .statistics-filter input,
+    .statistics-filter select {
+        width: 100%;
+    }
+
+    /* Long-term statistics */
+
+    #statistics-content > .form-section:first-child {
+        padding: 18px;
+    }
+
+    #statistics-content > .form-section:first-child .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #statistics-content .primary-button,
+    #statistics-content .secondary-button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    #statistics-content > .chart-card {
+        padding: 17px;
+        margin-bottom: 15px;
+    }
+
+    #statistics-content > .chart-card .section-heading {
+        align-items: flex-start;
+    }
+
+    #statistics-content > .chart-card > div[style*="grid-template-columns: repeat(7"] {
+        gap: 3px !important;
+    }
+
+    #statistics-content > .chart-card > div[style*="grid-template-columns: repeat(7"] > div:nth-child(-n+7) {
+        padding: 6px 1px;
+        font-size: 10px;
+    }
+
+    #statistics-content > .chart-card > div[style*="grid-template-columns: repeat(7"] > div:nth-child(n+8) {
+        min-height: 48px;
+        padding: 5px 2px;
+        font-size: 10px;
+    }
+
+    #statistics-content > .form-section:last-child > div[style*="grid-template-columns"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    #statistics-content > .form-section:last-child .event-card {
+        padding: 15px;
+    }
+
+    #statistics-content > .form-section:last-child .review-card-details p {
+        font-size: 11px;
+    }
+
+    .custom-time-picker .time-picker-panel {
+        max-width: calc(100vw - 60px);
+    }
+}
