@@ -83,8 +83,6 @@ EmotiEcho/
 │   │
 │   └── tests/
 │
-├── database/
-│   └── emotiecho.db
 │
 ├── docs/
 │
@@ -96,7 +94,6 @@ EmotiEcho/
 │   ├── js/
 │   └── index.html
 │
-├── .EchoEnv/
 ├── README.md
 └── requirements.txt
 ```
@@ -106,7 +103,7 @@ EmotiEcho/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/EmotiEcho.git
+git clone https://github.com/wyunov11-star/EmotiEcho.git
 cd EmotiEcho
 ```
 
