@@ -2,7 +2,10 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
+from app.db.base import Base
 from app.db.database import engine
+import app.models
+
 from app.api import (
     emotions,
     daily_events,
@@ -23,11 +26,8 @@ app = FastAPI(
 # CORS configuration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://127.0.0.1:5500",
-        "http://localhost:5500",
-    ],
-    allow_credentials=True,
+    allow_origins=["*"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -40,6 +40,12 @@ app.include_router(daytime_reviews.router)
 app.include_router(dreams.router)
 app.include_router(sleep_records.router)
 app.include_router(statistics.router)
+
+
+# Initialize database tables when the application starts
+@app.on_event("startup")
+def initialize_database():
+    Base.metadata.create_all(bind=engine)
 
 
 @app.get("/")
