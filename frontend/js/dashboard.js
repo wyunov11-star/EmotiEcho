@@ -6,6 +6,7 @@ import {
     getLocalDateString,
     getRecentSevenDates,
     fetchStatistics,
+    apiRequest,
     setElementText,
     initializeDate
 } from "./common.js";
@@ -179,7 +180,7 @@ function updateDreamOverview(data) {
 
 
 // ========================================
-// LOAD SEVEN-DAY EMOTION TREND
+// LOAD SEVEN-DAY DAYTIME / NIGHTTIME TREND
 // ========================================
 
 export async function loadEmotionTrend() {
@@ -187,56 +188,98 @@ export async function loadEmotionTrend() {
 
     const dates = getRecentSevenDates();
 
-    const results = await Promise.allSettled(
-        dates.map(date =>
-            fetchStatistics("/statistics/emotions/daily", date)
-        )
-    );
+    const startDate = dates[0];
+    const endDate = dates[dates.length - 1];
 
-    const labels = [];
-    const values = [];
+    try {
+        const result = await apiRequest(
+            `/statistics/charts/trend?start_date=${encodeURIComponent(startDate)}&end_date=${encodeURIComponent(endDate)}`
+        );
 
-    results.forEach((result, index) => {
-        const date = dates[index];
+        const trendDays = Array.isArray(result?.days)
+            ? result.days
+            : [];
 
-        labels.push(date.substring(5).replace("-", "/"));
+        const trendMap = new Map(
+            trendDays.map(item => [
+                String(item.date).substring(0, 10),
+                item
+            ])
+        );
 
-        if (result.status !== "fulfilled") {
-            console.error(
-                `載入 ${date} 情緒趨勢失敗：`,
-                result.reason
+        const labels = [];
+        const daytimeValues = [];
+        const nighttimeValues = [];
+
+        dates.forEach(date => {
+            labels.push(
+                date.substring(5).replace("-", "/")
             );
 
-            values.push(null);
-            return;
+            const dayData = trendMap.get(date);
+
+            daytimeValues.push(
+                getValidSentiment(dayData?.daytime_sentiment)
+            );
+
+            nighttimeValues.push(
+                getValidSentiment(dayData?.nighttime_sentiment)
+            );
+        });
+
+        emotionChart.data.labels = labels;
+
+        emotionChart.data.datasets[0].data = daytimeValues;
+        emotionChart.data.datasets[1].data = nighttimeValues;
+
+        emotionChart.update();
+
+        const hasData = [
+            ...daytimeValues,
+            ...nighttimeValues
+        ].some(value => value !== null);
+
+        const emptyMessage = document.getElementById("chart-empty");
+
+        if (emptyMessage) {
+            emptyMessage.style.display = hasData ? "none" : "block";
         }
 
-        const sentiment = result.value?.final_sentiment;
+    } catch (error) {
+        console.error("載入晝夜情緒趨勢失敗：", error);
 
-        if (
-            sentiment === null ||
-            sentiment === undefined ||
-            sentiment === "" ||
-            !Number.isFinite(Number(sentiment))
-        ) {
-            values.push(null);
-            return;
+        emotionChart.data.datasets[0].data =
+            dates.map(() => null);
+
+        emotionChart.data.datasets[1].data =
+            dates.map(() => null);
+
+        emotionChart.update();
+
+        const emptyMessage = document.getElementById("chart-empty");
+
+        if (emptyMessage) {
+            emptyMessage.style.display = "block";
         }
-
-        values.push(Number(sentiment));
-    });
-
-    emotionChart.data.labels = labels;
-    emotionChart.data.datasets[0].data = values;
-    emotionChart.update();
-
-    const hasData = values.some(value => value !== null);
-
-    const emptyMessage = document.getElementById("chart-empty");
-
-    if (emptyMessage) {
-        emptyMessage.style.display = hasData ? "none" : "block";
     }
+}
+
+
+// ========================================
+// VALIDATE SENTIMENT VALUE
+// ========================================
+
+function getValidSentiment(value) {
+    if (
+        value === null ||
+        value === undefined ||
+        value === "" ||
+        !Number.isFinite(Number(value))
+    ) {
+        return null;
+    }
+
+    return Number(value);
 }
 
 
@@ -322,18 +365,37 @@ export function initializeEmotionChart() {
 
             datasets: [
                 {
-                    label: "每日情緒分數",
+                    label: "日間情緒",
                     data: [],
 
                     borderColor: "#8064B5",
-                    backgroundColor: "rgba(128, 100, 181, 0.12)",
+                    backgroundColor: "rgba(128, 100, 181, 0.10)",
 
                     borderWidth: 3,
                     tension: 0.35,
-                    fill: true,
+                    fill: false,
 
                     pointRadius: 5,
                     pointBackgroundColor: "#8064B5",
+                    pointBorderColor: "#FFFFFF",
+                    pointBorderWidth: 2,
+                    pointHoverRadius: 7,
+
+                    spanGaps: false
+                },
+                {
+                    label: "夜間情緒",
+                    data: [],
+
+                    borderColor: "#D69AB8",
+                    backgroundColor: "rgba(214, 154, 184, 0.10)",
+
+                    borderWidth: 3,
+                    tension: 0.35,
+                    fill: false,
+
+                    pointRadius: 5,
+                    pointBackgroundColor: "#D69AB8",
                     pointBorderColor: "#FFFFFF",
                     pointBorderWidth: 2,
                     pointHoverRadius: 7,
@@ -354,19 +416,26 @@ export function initializeEmotionChart() {
 
             plugins: {
                 legend: {
-                    display: false
+                    display: true,
+                    position: "bottom",
+                    labels: {
+                        usePointStyle: true,
+                        pointStyle: "circle",
+                        padding: 18
+                    }
                 },
 
                 tooltip: {
                     callbacks: {
                         label(context) {
                             const value = context.raw;
+                            const label = context.dataset.label;
 
                             if (value === null || value === undefined) {
-                                return "尚無情緒紀錄";
+                                return `${label}：尚無紀錄`;
                             }
 
-                            return `情緒分數：${Number(value).toFixed(2)}`;
+                            return `${label}：${Number(value).toFixed(2)}`;
                         }
                     }
                 }
@@ -390,7 +459,7 @@ export function initializeEmotionChart() {
 
                     title: {
                         display: true,
-                        text: "情緒分數"
+                        text: "情緒正負向程度"
                     }
                 }
             }
