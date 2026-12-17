@@ -892,7 +892,7 @@ function renderTimelineEvents(events, track) {
         const primaryText =
             `${formatTime(event.event_time)} ${eventTitle}`;
 
-        marker.title =
+        marker.dataset.tooltip =
             `${formatTime(event.event_time)}｜${eventTitle}｜${sentiment}`;
 
         const dot = createElement(

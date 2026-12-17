@@ -565,6 +565,9 @@ function getLongTermSentimentColor(value) {
 function createLongTermCalendarCell(dayNumber, dayData = null) {
     const cell = document.createElement("div");
 
+    // 自訂 Tooltip 使用的 CSS class
+    cell.classList.add("long-term-calendar-cell");
+
     cell.style.minHeight = "76px";
     cell.style.padding = "8px 5px";
     cell.style.border = "1px solid #EEEAF3";
@@ -592,17 +595,11 @@ function createLongTermCalendarCell(dayNumber, dayData = null) {
     daytimeBar.style.borderRadius = "5px";
     daytimeBar.style.marginBottom = "5px";
     daytimeBar.style.background = getLongTermSentimentColor(daytime);
-    daytimeBar.title = daytime === null
-        ? "日間：無紀錄"
-        : `日間：${Number(daytime).toFixed(2)}`;
 
     const nighttimeBar = document.createElement("div");
     nighttimeBar.style.height = "9px";
     nighttimeBar.style.borderRadius = "5px";
     nighttimeBar.style.background = getLongTermSentimentColor(nighttime);
-    nighttimeBar.title = nighttime === null
-        ? "夜間：無紀錄"
-        : `夜間：${Number(nighttime).toFixed(2)}`;
 
     cell.append(daytimeBar, nighttimeBar);
 
@@ -616,7 +613,8 @@ function createLongTermCalendarCell(dayNumber, dayData = null) {
             : `夜間：${Number(nighttime).toFixed(2)}`
     ];
 
-    cell.title = tooltipParts.join("\n");
+    // 使用 data-tooltip，改由 CSS 顯示自訂提示框
+    cell.dataset.tooltip = tooltipParts.join("\n");
 
     if (dayData) {
         const hasData = daytime !== null || nighttime !== null;
