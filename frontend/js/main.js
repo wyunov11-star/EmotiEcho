@@ -14,6 +14,7 @@ import {
 import { initializeEmotionManagement } from "./emotion.js";
 import { initializeDailyStatistics } from "./daily-statistics.js";
 import { initializeStatisticsPage } from "./statistics.js";
+import { initializeTimePickers } from "./time-picker.js";
 
 
 // ========================================
@@ -27,6 +28,10 @@ async function initializeApp() {
         {
             name: "Navigation",
             initialize: initializeNavigation
+        },
+        {
+            name: "Time Pickers",
+            initialize: initializeTimePickers
         },
         {
             name: "Dashboard",
