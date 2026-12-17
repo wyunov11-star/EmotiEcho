@@ -57,6 +57,7 @@ The system integrates daily events, daytime emotional reviews, dreams, and sleep
 - HTML5
 - CSS3
 - JavaScript (ES Modules)
+- Chart.js
 
 ### Database
 - SQLite
@@ -83,22 +84,34 @@ EmotiEcho/
 │   │
 │   └── tests/
 │
+├── database/
+│   └── (SQLite database is generated locally)
 │
 ├── docs/
+│   ├── generate_sample_data.py
+│   └── initialize_emotions.py
 │
 ├── frontend/
 │   ├── assets/
 │   │   └── images/
-│   │
 │   ├── css/
 │   ├── js/
 │   └── index.html
 │
+├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
 
 ## Installation and Setup
+
+### Prerequisites
+
+Before running EmotiEcho, make sure the following software is installed:
+
+- Python 3.12
+- Git (optional, if cloning the repository)
+- A modern web browser
 
 ### 1. Clone the Repository
 
@@ -107,32 +120,67 @@ git clone https://github.com/wyunov11-star/EmotiEcho.git
 cd EmotiEcho
 ```
 
-Replace `YOUR_USERNAME` with your GitHub username.
+Alternatively, download the project as a ZIP file from GitHub and extract it.
 
 ### 2. Create a Virtual Environment
 
-Windows PowerShell:
+Open a terminal in the project root directory.
+
+For Windows PowerShell:
 
 ```powershell
 python -m venv .EchoEnv
 ```
 
-Activate the environment:
+Activate the virtual environment:
 
 ```powershell
 .\.EchoEnv\Scripts\Activate.ps1
 ```
 
+If PowerShell blocks script execution, run:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+Then activate the environment again.
+
 ### 3. Install Dependencies
+
+Make sure the terminal is in the project root directory.
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-### 4. Start the Backend Server
+### 4. Initialize Emotion Categories
+
+The project includes an emotion initialization script:
+
+```text
+docs/initialize_emotions.py
+```
+
+Run the following command from the project root directory:
+
+```powershell
+python docs/initialize_emotions.py
+```
+
+This script initializes the emotion categories used by the system.
+
+### 5. Start the Backend Server
+
+Open a terminal and navigate to the backend directory:
 
 ```powershell
 cd backend
+```
+
+Start the FastAPI server:
+
+```powershell
 python -m uvicorn app.main:app --reload
 ```
 
@@ -148,11 +196,65 @@ FastAPI interactive API documentation:
 http://127.0.0.1:8000/docs
 ```
 
-### 5. Open the Frontend
+Keep this terminal running while using the application.
 
-Open `frontend/index.html` using a local development server, such as the VS Code Live Server extension.
+### 6. Start the Frontend
 
-Ensure that the frontend API configuration points to the running backend server.
+Open a second terminal in the project root directory.
+
+Run the following command:
+
+```powershell
+python -m http.server 5500 --directory frontend
+```
+
+Open the application in a web browser:
+
+```text
+http://127.0.0.1:5500/
+```
+
+Keep both the backend and frontend servers running while using EmotiEcho.
+
+### 7. Database Initialization
+
+EmotiEcho uses SQLite as its local database.
+
+The database file is stored at:
+
+```text
+database/emotiecho.db
+```
+
+The database tables are initialized by the backend application.
+
+The database file is generated locally and is not included in the GitHub repository.
+
+Users do not need to manually create the database before starting the application.
+
+**Important:** The SQLite database stores local records. Back up the database file before deleting or replacing it.
+
+## Sample Data
+
+The project includes a sample data generation script:
+
+```text
+docs/generate_sample_data.py
+```
+
+This script generates simulated records covering the period from November 1 to December 16, 2026.
+
+The sample dataset allows users to explore the statistics and visualization features with a larger collection of records.
+
+Run the following command from the project root directory:
+
+```powershell
+python docs/generate_sample_data.py
+```
+
+The script is separate from the normal application startup process and must be executed manually.
+
+Before running the script, make sure the target database is correct. Back up existing records when necessary.
 
 ## Testing
 
@@ -160,22 +262,26 @@ The backend includes tests for:
 
 - Database model constraints.
 - ORM relationships.
-- API functionality.
 - Sleep record database constraints.
+- API functionality.
 - System health and endpoint availability.
 
-To run the system check:
+To run the model constraint tests:
 
 ```powershell
 cd backend
-python -m tests.check_system
+python -m tests.test_model_constraints
+```
+
+To run the sleep database constraint tests:
+
+```powershell
+python -m tests.test_sleep_database_constraints
 ```
 
 ## Development Status
 
-EmotiEcho is currently under active development.
-
-The existing prototype includes:
+The current prototype includes:
 
 - Daily event management.
 - Daytime emotional reviews.
@@ -183,24 +289,27 @@ The existing prototype includes:
 - Sleep tracking.
 - Emotion management.
 - Daily statistics and visualizations.
+- Long-term statistical analysis.
 - Backend API and database integration.
+- Frontend and backend communication.
 
-### Planned Improvements
+### Future Improvements
 
-- Browser-based local data storage using IndexedDB.
 - Data export, import, and backup.
-- Public web deployment.
 - Improved user experience and accessibility.
 - Further emotional pattern analysis.
-
-The planned browser-based storage architecture has not yet been implemented.
+- Additional statistical and visualization features.
 
 ## Privacy and Data
 
-The current development version uses a local SQLite database.
+EmotiEcho currently uses a local SQLite database to store personal emotional records, dream content, and sleep information.
 
-Before public release, the system will be updated to ensure that personal emotional records and dream data are handled appropriately.
+The application is designed for local development and demonstration.
+
+Users should keep their database files secure and avoid sharing personal records publicly.
 
 ## License
 
-This project is currently developed as an academic and personal software project. No open-source license has been assigned yet.
+This project is currently developed as an academic and personal software project.
+
+No open-source license has been assigned yet.
