@@ -98,6 +98,9 @@ EmotiEcho/
 │   ├── js/
 │   └── index.html
 │
+├── start_emotiecho.bat
+├── start_emotiecho_hidden.vbs
+├── .env.example
 ├── .gitignore
 ├── README.md
 └── requirements.txt
@@ -113,7 +116,9 @@ Before running EmotiEcho, make sure the following software is installed:
 - Git (optional, if cloning the repository)
 - A modern web browser
 
-### 1. Clone the Repository
+### 1. Download the Project
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/wyunov11-star/EmotiEcho.git
@@ -132,7 +137,7 @@ For Windows PowerShell:
 python -m venv .EchoEnv
 ```
 
-Activate the virtual environment:
+Activate the environment:
 
 ```powershell
 .\.EchoEnv\Scripts\Activate.ps1
@@ -154,7 +159,15 @@ Make sure the terminal is in the project root directory.
 pip install -r requirements.txt
 ```
 
-### 4. Initialize Emotion Categories
+### 4. Environment Configuration
+
+The project includes an `.env.example` file as a reference for environment variables.
+
+If local environment configuration is needed, copy `.env.example` and rename the copy to `.env`.
+
+Do not upload personal credentials, passwords, or sensitive configuration values to GitHub.
+
+### 5. Initialize Emotion Categories
 
 The project includes an emotion initialization script:
 
@@ -170,7 +183,7 @@ python docs/initialize_emotions.py
 
 This script initializes the emotion categories used by the system.
 
-### 5. Start the Backend Server
+### 6. Start the Backend Server
 
 Open a terminal and navigate to the backend directory:
 
@@ -198,11 +211,11 @@ http://127.0.0.1:8000/docs
 
 Keep this terminal running while using the application.
 
-### 6. Start the Frontend
+### 7. Start the Frontend
 
 Open a second terminal in the project root directory.
 
-Run the following command:
+Run:
 
 ```powershell
 python -m http.server 5500 --directory frontend
@@ -216,7 +229,37 @@ http://127.0.0.1:5500/
 
 Keep both the backend and frontend servers running while using EmotiEcho.
 
-### 7. Database Initialization
+## Quick Start (Windows)
+
+EmotiEcho provides two Windows startup scripts to simplify application startup.
+
+### Standard Startup
+
+Double-click:
+
+```text
+start_emotiecho.bat
+```
+
+This script is provided to simplify starting the application.
+
+### Hidden Console Startup
+
+Double-click:
+
+```text
+start_emotiecho_hidden.vbs
+```
+
+This script launches the startup process without displaying the command prompt window.
+
+Both scripts are intended for Windows users.
+
+For the first-time setup, create the virtual environment and install the required dependencies before using the startup scripts.
+
+If the startup scripts cannot be executed, use the manual startup instructions above.
+
+## Database Initialization
 
 EmotiEcho uses SQLite as its local database.
 
