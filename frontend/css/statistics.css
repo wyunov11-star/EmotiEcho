@@ -786,3 +786,96 @@
         max-width: 130px;
     }
 }
+
+
+/* ========================================
+   CUSTOM TOOLTIP
+======================================== */
+
+/* Daily Timeline Event Tooltip */
+
+.daily-timeline-event-marker[data-tooltip] {
+    position: absolute;
+}
+
+.daily-timeline-event-marker[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 8px);
+    z-index: 1000;
+
+    display: none;
+    min-width: 160px;
+    max-width: 260px;
+
+    padding: 10px 12px;
+    border-radius: 10px;
+
+    background: #40345F;
+    color: #FFFFFF;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+
+    box-shadow: 0 6px 18px rgba(40, 25, 65, 0.22);
+    pointer-events: none;
+}
+
+.daily-timeline-event-marker[data-tooltip]:hover {
+    z-index: 20;
+}
+
+.daily-timeline-event-marker[data-tooltip]:hover::after {
+    display: block;
+}
+
+
+/* Long-Term Calendar Tooltip */
+
+.long-term-calendar-cell[data-tooltip] {
+    position: relative;
+}
+
+.long-term-calendar-cell[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 8px);
+    transform: translateX(-50%);
+    z-index: 1000;
+
+    display: none;
+    min-width: 140px;
+    max-width: 220px;
+
+    padding: 10px 12px;
+    border-radius: 10px;
+
+    background: #40345F;
+    color: #FFFFFF;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+
+    box-shadow: 0 6px 18px rgba(40, 25, 65, 0.22);
+    pointer-events: none;
+}
+
+.long-term-calendar-cell[data-tooltip]:hover {
+    z-index: 20;
+}
+
+.long-term-calendar-cell[data-tooltip]:hover::after {
+    display: block;
+}
